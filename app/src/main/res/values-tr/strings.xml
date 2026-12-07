@@ -74,6 +74,8 @@
     <string name="about">Hakkında</string>
     <string name="about_version">OptiDoc v%1$s</string>
     <string name="about_developer">Geliştirici: gokcank</string>
+    <string name="privacy_policy">Gizlilik Politikası</string>
+    <string name="developer_portfolio">Geliştirici Portföyü</string>
     <string name="bug_report">HATA BİLDİR</string>
     <string name="save_file">Dosyayı Kaydet</string>
 

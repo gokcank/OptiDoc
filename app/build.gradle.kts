@@ -27,15 +27,6 @@ android {
         versionName   = "1.3.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-
-        manifestPlaceholders["ADMOB_APP_ID"] = localProperties.getProperty("ADMOB_APP_ID")
-            ?: "ca-app-pub-3940256099942544~3347511713"
-        val bannerId = localProperties.getProperty("ADMOB_BANNER_ID")
-            ?: "ca-app-pub-3940256099942544/6300978111"
-        val interstitialId = localProperties.getProperty("ADMOB_INTERSTITIAL_ID")
-            ?: "ca-app-pub-3940256099942544/1033173712"
-        buildConfigField("String", "ADMOB_BANNER_ID", "\"$bannerId\"")
-        buildConfigField("String", "ADMOB_INTERSTITIAL_ID", "\"$interstitialId\"")
     }
 
     signingConfigs {
@@ -148,9 +139,6 @@ dependencies {
 
     // ---------- Coil ----------
     implementation(libs.coil.compose)
-
-    // ---------- AdMob ----------
-    implementation(libs.play.services.ads)
 
     // ---------- Test ----------
     testImplementation(libs.junit)

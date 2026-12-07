@@ -2,9 +2,11 @@ package com.gokcank.optidoc.ui.home
 
 import android.content.Context
 import android.content.Intent
-import android.net.Uri
 import android.os.Build
 import androidx.compose.foundation.layout.*
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Language
+import androidx.compose.material.icons.outlined.PrivacyTip
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -15,15 +17,26 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.core.content.FileProvider
+import androidx.core.net.toUri
 import com.gokcank.optidoc.BuildConfig
 import com.gokcank.optidoc.R
 import java.io.File
+
+private const val GITHUB_REPO_URL = "https://github.com/gokcank/OptiDoc"
+private const val PRIVACY_POLICY_URL =
+    "https://raw.githubusercontent.com/gokcank/OptiDoc/refs/heads/main/PRIVACY_POLICY.md"
 
 @Composable
 fun AboutDialog(
     onDismiss: () -> Unit
 ) {
     val context = LocalContext.current
+    val activeLang = context.resources.configuration.locales.get(0)?.language
+    val portfolioUrl = if (activeLang == "tr") {
+        "https://gokcank.github.io/tr"
+    } else {
+        "https://gokcank.github.io/en"
+    }
 
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -48,26 +61,53 @@ fun AboutDialog(
 
                 // GitHub Bağlantısı
                 OutlinedButton(
-                    onClick = {
-                        val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/gokcank/OptiDoc"))
-                        try {
-                            context.startActivity(intent)
-                        } catch (e: Exception) {
-                            e.printStackTrace()
-                        }
-                    },
+                    onClick = { openExternalUrl(context, GITHUB_REPO_URL) },
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(bottom = 12.dp)
+                        .padding(bottom = 8.dp)
                 ) {
                     Icon(
                         painter = painterResource(R.drawable.ic_github),
-                        contentDescription = "GitHub",
+                        contentDescription = null,
                         modifier = Modifier.size(20.dp),
                         tint = MaterialTheme.colorScheme.onSurface
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(text = "GitHub")
+                }
+
+                // Geliştirici Portföyü
+                OutlinedButton(
+                    onClick = { openExternalUrl(context, portfolioUrl) },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(bottom = 8.dp)
+                ) {
+                    Icon(
+                        imageVector = Icons.Outlined.Language,
+                        contentDescription = null,
+                        modifier = Modifier.size(20.dp),
+                        tint = MaterialTheme.colorScheme.onSurface
+                    )
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Text(text = stringResource(R.string.developer_portfolio))
+                }
+
+                // Gizlilik Politikası
+                OutlinedButton(
+                    onClick = { openExternalUrl(context, PRIVACY_POLICY_URL) },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(bottom = 12.dp)
+                ) {
+                    Icon(
+                        imageVector = Icons.Outlined.PrivacyTip,
+                        contentDescription = null,
+                        modifier = Modifier.size(20.dp),
+                        tint = MaterialTheme.colorScheme.onSurface
+                    )
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Text(text = stringResource(R.string.privacy_policy))
                 }
 
                 // Hata Bildirimi (Logcat Ekli)
@@ -85,6 +125,15 @@ fun AboutDialog(
             }
         }
     )
+}
+
+private fun openExternalUrl(context: Context, url: String) {
+    val intent = Intent(Intent.ACTION_VIEW, url.toUri())
+    try {
+        context.startActivity(intent)
+    } catch (e: Exception) {
+        e.printStackTrace()
+    }
 }
 
 private fun sendBugReportEmail(context: Context) {
@@ -125,7 +174,7 @@ private fun sendBugReportEmail(context: Context) {
         }
     } else {
         Intent(Intent.ACTION_SENDTO).apply {
-            data = Uri.parse("mailto:")
+            data = "mailto:".toUri()
             putExtra(Intent.EXTRA_EMAIL, arrayOf(email))
             putExtra(Intent.EXTRA_SUBJECT, subject)
             putExtra(Intent.EXTRA_TEXT, body)

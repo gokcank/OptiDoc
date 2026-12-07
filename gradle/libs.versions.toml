@@ -23,7 +23,6 @@ room                    = "2.7.1"
 coil                    = "2.5.0"
 appcompat               = "1.6.1"
 datastore               = "1.0.0"
-playServicesAds          = "23.6.0"
 errorProne               = "2.26.1"
 
 [libraries]
@@ -77,9 +76,6 @@ mlkit-text-recognition             = { module = "com.google.mlkit:text-recogniti
 
 # Coil
 coil-compose                       = { module = "io.coil-kt:coil-compose",                   version.ref = "coil" }
-
-# AdMob
-play-services-ads                  = { module = "com.google.android.gms:play-services-ads",   version.ref = "playServicesAds" }
 
 # Test
 junit                              = { module = "junit:junit",                               version.ref = "junit" }

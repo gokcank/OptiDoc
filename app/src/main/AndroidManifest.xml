@@ -2,7 +2,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- Reklamlar ve arka plan ağ işlemleri için -->
+    <!-- İndirilebilir yazı tipleri ve ML Kit modül indirmeleri için -->
     <uses-permission android:name="android.permission.INTERNET" />
     
     <!-- ML Kit Document Scanner kamera erişimi gerektirir -->
@@ -24,11 +24,6 @@
         android:supportsRtl="true"
         android:localeConfig="@xml/locales_config"
         android:theme="@style/Theme.OptiDoc">
-
-        <!-- AdMob App ID -->
-        <meta-data
-            android:name="com.google.android.gms.ads.APPLICATION_ID"
-            android:value="${ADMOB_APP_ID}"/>
 
         <activity
             android:name=".MainActivity"
