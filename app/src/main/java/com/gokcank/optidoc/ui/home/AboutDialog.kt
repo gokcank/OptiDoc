@@ -11,6 +11,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -31,7 +32,7 @@ fun AboutDialog(
     onDismiss: () -> Unit
 ) {
     val context = LocalContext.current
-    val activeLang = context.resources.configuration.locales.get(0)?.language
+    val activeLang = LocalConfiguration.current.locales[0]?.language
     val portfolioUrl = if (activeLang == "tr") {
         "https://gokcank.github.io/tr"
     } else {

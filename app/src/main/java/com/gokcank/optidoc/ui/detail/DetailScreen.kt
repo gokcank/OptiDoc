@@ -20,6 +20,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -50,6 +51,7 @@ fun DetailScreen(
     val uiState by viewModel.uiState.collectAsState()
     val isExporting by viewModel.isExporting.collectAsState()
     val context = LocalContext.current
+    val resources = LocalResources.current
     var showFormatDialog by remember { mutableStateOf(false) }
     var pendingAction by remember { mutableStateOf<IntentAction?>(null) }
 
@@ -68,9 +70,9 @@ fun DetailScreen(
                             flags = Intent.FLAG_GRANT_READ_URI_PERMISSION
                         }
                         try {
-                            context.startActivity(Intent.createChooser(intent, context.getString(R.string.share_file)))
+                            context.startActivity(Intent.createChooser(intent, resources.getString(R.string.share_file)))
                         } catch (e: Exception) {
-                            android.widget.Toast.makeText(context, context.getString(R.string.error_prefix, e.message ?: ""), android.widget.Toast.LENGTH_LONG).show()
+                            android.widget.Toast.makeText(context, resources.getString(R.string.error_prefix, e.message ?: ""), android.widget.Toast.LENGTH_LONG).show()
                         }
                     } else {
                         val intent = Intent(Intent.ACTION_SEND_MULTIPLE).apply {
@@ -83,9 +85,9 @@ fun DetailScreen(
                             flags = Intent.FLAG_GRANT_READ_URI_PERMISSION
                         }
                         try {
-                            context.startActivity(Intent.createChooser(intent, context.getString(R.string.share_file)))
+                            context.startActivity(Intent.createChooser(intent, resources.getString(R.string.share_file)))
                         } catch (e: Exception) {
-                            android.widget.Toast.makeText(context, context.getString(R.string.error_prefix, e.message ?: ""), android.widget.Toast.LENGTH_LONG).show()
+                            android.widget.Toast.makeText(context, resources.getString(R.string.error_prefix, e.message ?: ""), android.widget.Toast.LENGTH_LONG).show()
                         }
                     }
                 }
@@ -93,7 +95,7 @@ fun DetailScreen(
                     snackbarHostState.showSnackbar(event.message)
                 }
                 is ActionEvent.Error -> {
-                    snackbarHostState.showSnackbar(context.getString(R.string.error_prefix, event.message))
+                    snackbarHostState.showSnackbar(resources.getString(R.string.error_prefix, event.message))
                 }
             }
         }
