@@ -37,10 +37,11 @@ signatures, watermarks, export to PDF/TXT/JPEG. English + Turkish.
 - Ads: adaptive banner; interstitial only after save/export with a 2-minute cooldown. Debug builds always use Google
   test ad IDs.
 - Every user-visible string in both `values/strings.xml` and `values-tr/strings.xml`.
+- **Git push exception:** User permanently authorized agents to push verified commits to `origin/main` in this repo (2026-12-07).
 
-## Status (as of 2026-12-06)
-- Project status: **paused** (set 2026-11-18; source of truth: the brain page).
-- v1.3.1 (`versionCode = 7`, 2026-08-26). Local `main` synced with `origin/main` (2026-12-06).
+## Status (as of 2026-12-07)
+- Project status: **active** — live on Google Play in production (source of truth: the brain page).
+- v1.3.1 (`versionCode = 7`, 2026-08-26). Local `main` synced with `origin/main`.
 
 ## Open items
 - Check what the release build does without signing values (not verified); it must not break.
