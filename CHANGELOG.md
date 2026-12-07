@@ -6,6 +6,26 @@ All notable changes, patches, and new features in the OptiDoc project will be do
 
 ---
 
+## [v1.3.2] - 2026-12-07
+
+### 🇬🇧 English
+#### ✨ Ad-Free Transition, Privacy & Reliability
+- **100% Ad-Free:** Removed Google AdMob SDK, banner ads, interstitial ads, and advertising ID permissions (`AD_ID` / AdServices) completely.
+- **Privacy & About Dialog:** Rewrote `PRIVACY_POLICY.md` as a bilingual (EN/TR) ad-free policy and added Privacy Policy and developer portfolio links to the About dialog.
+- **Play Console & Android 15/16 Compliance:** Pinned `androidx.fragment` to `1.8.1`, removed deprecated XML status/navigation bar color overrides, and resolved Compose lint resource errors.
+- **Release Signing Fallback:** Release builds safely fall back to debug signing when `optidoc.jks` or signing passwords are absent in open-source clones.
+- **UI & System Bar Polish:** Re-applies dark/light system bar icon contrast on resume after returning from external activities (such as ML Kit Scanner) and made About & Settings dialogs vertically scrollable in landscape mode.
+
+### 🇹🇷 Türkçe
+#### ✨ Reklamsız Sürüm, Gizlilik ve Kararlılık
+- **%100 Reklamsız:** Google AdMob SDK, alt şerit/geçiş reklamları ve reklam kimliği izinleri (`AD_ID` / AdServices) projeden tamamen kaldırıldı.
+- **Gizlilik ve Hakkında Menüsü:** `PRIVACY_POLICY.md` belgesi reklamsız ve Türkçe/İngilizce iki dilli olarak yenilendi; Hakkında penceresine Gizlilik Politikası ve geliştirici portföyü bağlantıları eklendi.
+- **Play Console ve Android 15/16 Uyumu:** Geçişli `androidx.fragment` bağımlılığı `1.8.1` sürümüne sabitlendi, eski XML sistem çubuğu renk tanımları temizlendi ve Compose lint hataları giderildi.
+- **İmzasız Ortam Güvencesi:** `optidoc.jks` veya imza şifreleri bulunmayan ortamlarda yayın derlemeleri geliştirici imzasına düşerek hatasız tamamlanır.
+- **Arayüz ve Sistem Çubuğu İyileştirmesi:** Harici ekranlardan (belge tarayıcı gibi) dönüşte durum çubuğu ikon kontrastının korunması sağlandı; Hakkında ve Ayarlar pencereleri yatay ekranda kaydırılabilir hale getirildi.
+
+---
+
 ## [v1.3.1] - 2026-08-26
 
 ### 🇬🇧 English

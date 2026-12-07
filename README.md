@@ -11,7 +11,8 @@
   <img src="https://img.shields.io/badge/Room_DB-4285F4?style=for-the-badge&logo=sqlite&logoColor=white" alt="Room DB" />
   <img src="https://img.shields.io/badge/Hilt-34A853?style=for-the-badge&logo=dagger&logoColor=white" alt="Hilt" />
   <img src="https://img.shields.io/badge/Offline_First-00897B?style=for-the-badge" alt="Offline First" />
-  <img src="https://img.shields.io/badge/Version-v1.3.1-blue?style=for-the-badge" alt="Version" />
+  <img src="https://img.shields.io/badge/Version-v1.3.2-blue?style=for-the-badge" alt="Version" />
+  <img src="https://img.shields.io/badge/Ad--Free-100%25-brightgreen?style=for-the-badge" alt="Ad-Free" />
   <img src="https://img.shields.io/badge/License-MIT-4c1?style=for-the-badge" alt="License" />
 </p>
 
@@ -55,7 +56,8 @@ See [CHANGELOG.md](CHANGELOG.md) for the complete release history, updates, and 
   - Export as standard searchable PDF, text-only PDF, plain text (`.txt`), or high-resolution JPEG images.
   - Integrated system share sheets with memory-efficient bitmap subsampling.
 
-- 🛡️ **Offline-First & Total Privacy:**
+- 🛡️ **Offline-First, Ad-Free & Total Privacy:**
+  - 100% ad-free with zero trackers, zero analytics, and zero advertising IDs.
   - All document processing, OCR extraction, and storage happen 100% locally on your device.
   - Zero cloud dependencies, no mandatory accounts, zero tracking.
 
@@ -67,7 +69,7 @@ See [CHANGELOG.md](CHANGELOG.md) for the complete release history, updates, and 
 - **Asynchronous Execution:** Kotlin Coroutines & Reactive `StateFlow` streams.
 - **Local Persistence:** Room SQLite Database with automated schema migrations.
 - **Machine Learning:** Google ML Kit (Document Scanner & Text Recognition).
-- **Monetization & Safety:** Google AdMob 23.6.0 with strict cooldown management and test device protection.
+- **Privacy & Security:** 100% Ad-Free, zero Advertising ID (`AD_ID`), R8 full optimization, and bilingual [Privacy Policy](PRIVACY_POLICY.md).
 
 ---
 
@@ -96,7 +98,8 @@ See [CHANGELOG.md](CHANGELOG.md) for the complete release history, updates, and 
   - Standart PDF, sadece metin içeren PDF, düz metin (`.txt`) veya yüksek çözünürlüklü JPEG formatlarında kaydetme ve paylaşma.
   - Bellek dostu bit eşlem alt örneklemesi (bitmap subsampling) ile optimize edilmiş paylaşım.
 
-- 🛡️ **Çevrimdışı ve Tam Gizlilik:**
+- 🛡️ **Çevrimdışı, Reklamsız ve Tam Gizlilik:**
+  - %100 reklamsız, sıfır izleyici, sıfır analitik ve sıfır reklam kimliği.
   - Tüm tarama, OCR metin çıkarma ve veritabanı işlemleri %100 telefonunuzda yerel olarak gerçekleşir.
   - Bulut bağımlılığı yok, hesap açma zorunluluğu yok, sıfır veri toplama.
 
@@ -108,7 +111,7 @@ See [CHANGELOG.md](CHANGELOG.md) for the complete release history, updates, and 
 - **Asenkron Yapı:** Kotlin Coroutines ve Reaktif `StateFlow` akışları.
 - **Yerel Veritabanı:** Room SQLite Veritabanı (Otomatik Veritabanı Migration desteği ile).
 - **Makine Öğrenimi:** Google ML Kit (Document Scanner & Text Recognition).
-- **Gelir Modeli ve Güvenlik:** Google AdMob 23.6.0 (2 dakika bekleme süreli geçiş reklamları ve test cihazı koruması).
+- **Gizlilik ve Güvenlik:** %100 Reklamsız, sıfır Reklam Kimliği (`AD_ID`), R8 tam optimizasyon ve iki dilli [Gizlilik Politikası](PRIVACY_POLICY.md).
 
 ---
 
